@@ -36,7 +36,7 @@ def test_citation_rule():
 
 
 def test_case_passes_with_citation(monkeypatch):
-    monkeypatch.setattr("app.retrieval.search", lambda *args, **kwargs: [HIT])
+    monkeypatch.setattr("app.retrieval.search_with_neighbors", lambda query: [HIT])
     r = gate.run_case(agent_module.agent, CASE, fake_model("元の重みは固定します（第2回・PDF p.52）"))
     assert r["passed"]
     assert r["searches"] == 1 and r["requests"] == 2
